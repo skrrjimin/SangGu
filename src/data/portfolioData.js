@@ -94,3 +94,219 @@ export const WEBTOON_PROJECTS = [
     ]
   }
 ];
+
+// ==========================================
+// 🎨 일러스트 & 라인아트 갤러리 (WORKS) 데이터
+// ==========================================
+// 카테고리 탭 목록 (원하는 이름으로 자유롭게 수정/추가 가능)
+export const WORK_CATEGORIES = [
+  { id: "all", label: "ALL" },
+  { id: "illust", label: "ILLUSTRATION" },
+  { id: "lineart", label: "LINE ART" }
+];
+
+// 작품 목록 (최신순: 2026 → 2025 → 2024 → 2022)
+// 👉 그림 추가/수정 방법:
+// 1) public/images/works/illust/ 또는 public/images/works/lineart/ 폴더에 그림을 넣습니다.
+// 2) 아래 목록에 파일 경로, 연도(year), 제목을 적어주면 자동으로 연도별로 정렬됩니다.
+export const ARTWORKS = [
+  // --- 2026 (13) ---
+  {
+    id: "illust-2026-1",
+    category: "illust",
+    title: "ILLUSTRATION 01",
+    year: "2026",
+    imageUrl: "/images/works/illust/2026-.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-1",
+    category: "lineart",
+    title: "LINE ART 01",
+    year: "2026",
+    imageUrl: "/images/works/lineart/JUMP!.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-2",
+    category: "lineart",
+    title: "LINE ART 02",
+    year: "2026",
+    imageUrl: "/images/works/lineart/KakaoTalk_20260513_200833953.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-3",
+    category: "lineart",
+    title: "LINE ART 03",
+    year: "2026",
+    imageUrl: "/images/works/lineart/The Altar of Phasma.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-4",
+    category: "lineart",
+    title: "LINE ART 04",
+    year: "2026",
+    imageUrl: "/images/works/lineart/陈宇 천위.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-5",
+    category: "lineart",
+    title: "LINE ART 05",
+    year: "2026",
+    imageUrl: "/images/works/lineart/뿡.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-6",
+    category: "lineart",
+    title: "LINE ART 06",
+    year: "2026",
+    imageUrl: "/images/works/lineart/영국.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-7",
+    category: "lineart",
+    title: "LINE ART 07",
+    year: "2026",
+    imageUrl: "/images/works/lineart/짜자잔.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-8",
+    category: "lineart",
+    title: "LINE ART 08",
+    year: "2026",
+    imageUrl: "/images/works/lineart/천위_1차_N.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-9",
+    category: "lineart",
+    title: "LINE ART 09",
+    year: "2026",
+    imageUrl: "/images/works/lineart/천위_일상처먹기.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-10",
+    category: "lineart",
+    title: "LINE ART 10",
+    year: "2026",
+    imageUrl: "/images/works/lineart/칸자키2.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-11",
+    category: "lineart",
+    title: "LINE ART 11",
+    year: "2026",
+    imageUrl: "/images/works/lineart/피터SD.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2026-12",
+    category: "lineart",
+    title: "LINE ART 12",
+    year: "2026",
+    imageUrl: "/images/works/lineart/흠냐리.png",
+    memo: ""
+  },
+
+  // --- 2025 (3) ---
+  {
+    id: "illust-2025-1",
+    category: "illust",
+    title: "ILLUSTRATION 02",
+    year: "2025",
+    imageUrl: "/images/works/illust/2025.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2025-1",
+    category: "lineart",
+    title: "LINE ART 13",
+    year: "2025",
+    imageUrl: "/images/works/lineart/2025-.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2025-2",
+    category: "lineart",
+    title: "LINE ART 14",
+    year: "2025",
+    imageUrl: "/images/works/lineart/2025.png",
+    memo: ""
+  },
+
+  // --- 2024 (6) ---
+  {
+    id: "illust-2024-1",
+    category: "illust",
+    title: "ILLUSTRATION 03",
+    year: "2024",
+    imageUrl: "/images/works/illust/2024-.jpg",
+    memo: ""
+  },
+  {
+    id: "illust-2024-2",
+    category: "illust",
+    title: "ILLUSTRATION 04",
+    year: "2024",
+    imageUrl: "/images/works/illust/2024.jpg",
+    memo: ""
+  },
+  {
+    id: "illust-2024-3",
+    category: "illust",
+    title: "ILLUSTRATION 05",
+    year: "2024",
+    imageUrl: "/images/works/illust/2024.png",
+    memo: ""
+  },
+  {
+    id: "illust-2024-4",
+    category: "illust",
+    title: "ILLUSTRATION 06",
+    year: "2024",
+    imageUrl: "/images/works/illust/2024KakaoTalk_20260918_161000921_04.png",
+    memo: ""
+  },
+  {
+    id: "illust-2024-5",
+    category: "illust",
+    title: "ILLUSTRATION 07",
+    year: "2024",
+    imageUrl: "/images/works/illust/2024KakaoTalk_20260918_161000921_05.png",
+    memo: ""
+  },
+  {
+    id: "lineart-2024-1",
+    category: "lineart",
+    title: "LINE ART 15",
+    year: "2024",
+    imageUrl: "/images/works/lineart/2024.png",
+    memo: ""
+  },
+
+  // --- 2022 (2) ---
+  {
+    id: "illust-2022-1",
+    category: "illust",
+    title: "ILLUSTRATION 08",
+    year: "2022",
+    imageUrl: "/images/works/illust/2022-.png",
+    memo: ""
+  },
+  {
+    id: "illust-2022-2",
+    category: "illust",
+    title: "ILLUSTRATION 09",
+    year: "2022",
+    imageUrl: "/images/works/illust/2022.png",
+    memo: ""
+  }
+];

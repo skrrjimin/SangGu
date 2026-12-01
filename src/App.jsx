@@ -5,11 +5,15 @@ import WebtoonGrid from './components/WebtoonGrid';
 import SeriesDetailSection from './components/SeriesDetailSection';
 import FooterSection from './components/FooterSection';
 import WebtoonViewerModal from './components/WebtoonViewerModal';
-import { WEBTOON_PROJECTS } from './data/portfolioData';
+import WorksGallerySection from './components/WorksGallerySection';
+import ArtworkLightboxModal from './components/ArtworkLightboxModal';
+import { WEBTOON_PROJECTS, ARTWORKS } from './data/portfolioData';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(WEBTOON_PROJECTS[0]);
   const [activeEpisode, setActiveEpisode] = useState(null);
+  const [activeArtwork, setActiveArtwork] = useState(null);
+  const [lightboxList, setLightboxList] = useState(ARTWORKS);
   const [activeTab, setActiveTab] = useState('webtoon');
 
   const handleSelectProject = (project) => {
@@ -27,9 +31,14 @@ export default function App() {
       const el = document.getElementById('webtoon');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     } else if (tabId === 'works') {
-      const el = document.getElementById('series-detail');
+      const el = document.getElementById('works');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleSelectArtwork = (artwork, filteredList) => {
+    setActiveArtwork(artwork);
+    setLightboxList(filteredList || ARTWORKS);
   };
 
   const handleScrollToTop = () => {
@@ -61,9 +70,15 @@ export default function App() {
           project={selectedProject}
           onOpenEpisode={(ep) => setActiveEpisode(ep)}
         />
+
+        {/* 5. WorksGallerySection : Illustration / Line Art / Sketch Gallery */}
+        <WorksGallerySection
+          artworks={ARTWORKS}
+          onSelectArtwork={handleSelectArtwork}
+        />
       </main>
 
-      {/* 5. FooterSection : Vivid Blue Gradient + CONTACT ME! + Capsule Pill SNS Buttons + 2026 */}
+      {/* 6. FooterSection : Vivid Blue Gradient + CONTACT ME! + Capsule Pill SNS Buttons + 2026 */}
       <FooterSection onScrollToTop={handleScrollToTop} />
 
       {/* Webtoon Viewer Modal */}
@@ -73,6 +88,16 @@ export default function App() {
           episode={activeEpisode}
           onClose={() => setActiveEpisode(null)}
           onSelectEpisode={(ep) => setActiveEpisode(ep)}
+        />
+      )}
+
+      {/* Artwork Lightbox Modal */}
+      {activeArtwork && (
+        <ArtworkLightboxModal
+          artwork={activeArtwork}
+          artworks={lightboxList}
+          onClose={() => setActiveArtwork(null)}
+          onSelectArtwork={(art) => setActiveArtwork(art)}
         />
       )}
     </div>
