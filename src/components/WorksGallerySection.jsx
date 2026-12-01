@@ -61,11 +61,11 @@ export default function WorksGallerySection({ artworks = [], onSelectArtwork }) 
   return (
     <section
       id="works"
-      className="w-full bg-[#F3F4F6] py-12 sm:py-16 px-6 sm:px-12 md:px-16 border-t border-b border-[#E5E7EB]"
+      className="w-full bg-[#F3F4F6] py-10 sm:py-14 px-5 sm:px-8 md:px-12 border-t border-b border-[#E5E7EB]"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         {/* Section Header + Category Filter Pills + Year Sort Toggle */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-8">
           <div className="text-left">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black font-display tracking-tight text-[#0080FF] uppercase">
               WORKS
@@ -116,24 +116,24 @@ export default function WorksGallerySection({ artworks = [], onSelectArtwork }) 
           </div>
         </div>
 
-        {/* Year-Grouped Masonry Gallery */}
+        {/* Year-Grouped Compact Masonry Gallery */}
         {groupedByYear.length > 0 ? (
-          <div className="space-y-10 sm:space-y-12">
+          <div className="space-y-8 sm:space-y-10">
             {groupedByYear.map(({ year, items }) => (
               <div key={year}>
                 {/* Year Divider Header */}
-                <div className="flex items-center gap-3 mb-5">
-                  <h3 className="text-xl sm:text-2xl font-black font-display tracking-tight text-[#111827]">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <h3 className="text-lg sm:text-xl font-black font-display tracking-tight text-[#111827]">
                     {year}
                   </h3>
-                  <span className="text-xs font-bold text-[#0080FF] bg-[#EBF5FF] px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-[#0080FF] bg-[#EBF5FF] px-2 py-0.5 rounded-full">
                     {items.length}
                   </span>
                   <div className="flex-1 h-px bg-[#D1D5DB]" />
                 </div>
 
-                {/* Masonry Columns per Year */}
-                <div className="columns-2 md:columns-3 gap-4 sm:gap-6">
+                {/* Compact Masonry Columns per Year */}
+                <div className="columns-2 sm:columns-3 md:columns-4 gap-3 sm:gap-4">
                   {items.map((artwork) => {
                     const hasValidImage =
                       Boolean(artwork.imageUrl) && !failedImages[artwork.id];
@@ -150,52 +150,52 @@ export default function WorksGallerySection({ artworks = [], onSelectArtwork }) 
                         onClick={() =>
                           onSelectArtwork(artwork, orderedArtworks)
                         }
-                        className="break-inside-avoid mb-5 sm:mb-7 group cursor-pointer flex flex-col text-left"
+                        className="break-inside-avoid mb-3.5 sm:mb-4 group cursor-pointer flex flex-col text-left"
                       >
                         {/* Image or Placeholder Box */}
-                        <div className="relative w-full overflow-hidden rounded-lg bg-white border border-[#E5E7EB] group-hover:border-[#0080FF]/60 group-hover:shadow-md transition-all duration-200">
+                        <div className="relative w-full overflow-hidden rounded-md bg-white border border-[#E5E7EB] group-hover:border-[#0080FF]/60 group-hover:shadow-sm transition-all duration-200">
                           {hasValidImage ? (
                             <img
                               src={encodeURI(artwork.imageUrl)}
                               alt={artwork.title}
                               onError={() => handleImageError(artwork.id)}
-                              className="w-full h-auto block object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                              className="w-full h-auto max-h-[280px] block object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                               loading="lazy"
                             />
                           ) : (
                             <div
-                              className={`w-full ${aspectClass} bg-[#D1D5DB]/80 group-hover:bg-[#CBD5E1] transition-colors flex flex-col items-center justify-center p-4 text-center select-none`}
+                              className={`w-full ${aspectClass} bg-[#D1D5DB]/80 group-hover:bg-[#CBD5E1] transition-colors flex flex-col items-center justify-center p-3 text-center select-none`}
                             >
-                              <span className="text-[10px] font-bold tracking-widest uppercase text-[#0080FF] bg-white/90 px-2 py-0.5 rounded-full mb-2">
+                              <span className="text-[9px] font-bold tracking-widest uppercase text-[#0080FF] bg-white/90 px-2 py-0.5 rounded-full mb-1.5">
                                 {categoryLabel}
                               </span>
-                              <span className="text-base sm:text-lg font-black text-gray-600/80 font-display tracking-tight">
+                              <span className="text-sm font-black text-gray-600/80 font-display tracking-tight">
                                 {artwork.aspect || '3/4'}
                               </span>
-                              <span className="text-[11px] text-gray-500 mt-1">
+                              <span className="text-[10px] text-gray-500 mt-0.5">
                                 이미지 추가 영역
                               </span>
                             </div>
                           )}
 
                           {/* Subtle Hover Overlay */}
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-200 flex items-end justify-end p-2.5 pointer-events-none">
-                            <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/75 text-white text-[10px] font-bold px-2 py-1 rounded">
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-200 flex items-end justify-end p-2 pointer-events-none">
+                            <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/75 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
                               크게 보기
                             </span>
                           </div>
                         </div>
 
-                        {/* Clean Caption Below Card */}
-                        <div className="mt-2.5 flex items-baseline justify-between gap-2 px-0.5">
-                          <h4 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#0080FF] transition-colors truncate">
+                        {/* Clean Compact Caption Below Card */}
+                        <div className="mt-1.5 flex items-baseline justify-between gap-1.5 px-0.5">
+                          <h4 className="text-[11px] sm:text-xs font-bold text-gray-900 group-hover:text-[#0080FF] transition-colors truncate">
                             {artwork.title}
                           </h4>
-                          <span className="text-[11px] text-gray-400 font-medium flex-shrink-0">
+                          <span className="text-[10px] text-gray-400 font-medium flex-shrink-0">
                             {artwork.year}
                           </span>
                         </div>
-                        <p className="text-[11px] text-gray-500 px-0.5 truncate mt-0.5">
+                        <p className="text-[10px] text-gray-500 px-0.5 truncate">
                           {categoryLabel}
                         </p>
                       </article>
